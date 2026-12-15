@@ -1,16 +1,9 @@
 <?php
 
-use App\Providers\AppServiceProvider;
-use App\Providers\AuthServiceProvider;
-use App\Providers\EventServiceProvider;
-use App\Providers\RouteServiceProvider;
-use App\Providers\TelescopeServiceProvider;
 use App\Support\Helpers;
 use Barryvdh\Debugbar\Facades\Debugbar;
 use Illuminate\Support\Facades\Facade;
-use Illuminate\Support\ServiceProvider;
 use Torann\GeoIP\Facades\GeoIP;
-use Torann\GeoIP\GeoIPServiceProvider;
 
 return [
 
@@ -177,33 +170,6 @@ return [
         'driver' => 'file',
         // 'store' => 'redis',
     ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Autoloaded Service Providers
-    |--------------------------------------------------------------------------
-    |
-    | The service providers listed here will be automatically loaded on the
-    | request to your application. Feel free to add your own services to
-    | this array to grant expanded functionality to your applications.
-    |
-    */
-
-    'providers' => ServiceProvider::defaultProviders()->merge([
-        /*
-         * Package Service Providers...
-         */
-        GeoIPServiceProvider::class,
-
-        /*
-         * Application Service Providers...
-         */
-        AppServiceProvider::class,
-        AuthServiceProvider::class,
-        EventServiceProvider::class,
-        RouteServiceProvider::class,
-        TelescopeServiceProvider::class,
-    ])->toArray(),
 
     /*
     |--------------------------------------------------------------------------
