@@ -8,18 +8,18 @@
     ],
     "license": "proprietary",
     "require": {
-        "php": "^8.1",
+        "php": "^8.2",
         "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^10.48",
+        "laravel/framework": "^11.0",
         "laravel/passport": "^12.2",
-        "laravel/sanctum": "^3.3",
+        "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.14",
-        "laravel/telescope": "^4.17",
-        "laravel/tinker": "^2.8",
+        "laravel/telescope": "^5.0",
+        "laravel/tinker": "^2.9",
         "spatie/laravel-markdown": "^2.4",
         "spatie/laravel-translatable": "^6.6",
-        "symfony/http-client": "^6.4",
-        "symfony/mailgun-mailer": "^6.4",
+        "symfony/http-client": "^7.0",
+        "symfony/mailgun-mailer": "^7.0",
         "torann/geoip": "^3.0"
     },
     "require-dev": {
@@ -30,7 +30,7 @@
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.18",
         "mockery/mockery": "^1.4.4",
-        "nunomaduro/collision": "^7.0",
+        "nunomaduro/collision": "^8.1",
         "phpunit/phpunit": "^10.5",
         "spatie/laravel-ignition": "^2.0"
     },
@@ -75,6 +75,17 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore": {
+                    "laravel/framework": {
+                        "constraint": "^11.0",
+                        "reason": "Laravel 11 is end-of-life and every 11.x release has advisories fixed only in 12.x+. Remove after upgrading to Laravel 12.",
+                        "on-audit": false
+                    }
+                }
+            }
         }
     },
     "minimum-stability": "stable",
