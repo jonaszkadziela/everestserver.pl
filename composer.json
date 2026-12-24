@@ -75,17 +75,6 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
-        },
-        "policy": {
-            "advisories": {
-                "ignore": {
-                    "laravel/framework": {
-                        "constraint": "^11.0",
-                        "reason": "Laravel 11 is end-of-life and every 11.x release has advisories fixed only in 12.x+. Remove after upgrading to Laravel 12.",
-                        "on-audit": false
-                    }
-                }
-            }
         }
     },
     "minimum-stability": "stable",
