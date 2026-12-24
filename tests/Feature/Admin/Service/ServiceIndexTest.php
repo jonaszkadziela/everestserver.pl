@@ -33,9 +33,12 @@ class ServiceIndexTest extends BaseServiceTestCase
         Config::set('pagination.admin.services', 5);
 
         $defaultServices = Service::get();
-        $newServices = Service::factory(6)->create();
+        $newServices = Service::factory(5)->create();
+        $lastService = Service::factory()->create([
+            'name' => 'last-service',
+        ]);
 
-        $services = $defaultServices->merge($newServices);
+        $services = $defaultServices->merge($newServices)->push($lastService);
 
         $response = $this
             ->actingAs($this->user)
@@ -45,7 +48,7 @@ class ServiceIndexTest extends BaseServiceTestCase
 
         $services->take(5)->each(fn (Service $service) => $this->assertSeeService($response, $service));
 
-        $response->assertDontSeeText($services->last()->name);
+        $response->assertDontSeeText($lastService->name);
         $response->assertSeeTextInOrder([
             Lang::get('pagination.showing'),
             1,
@@ -60,16 +63,16 @@ class ServiceIndexTest extends BaseServiceTestCase
     public function test_admin_user_can_search_services(): void
     {
         $service = Service::factory()->create([
-            'name' => 'first',
+            'name' => 'first-service',
         ]);
 
         $otherService = Service::factory()->create([
-            'name' => 'second',
+            'name' => 'second-service',
         ]);
 
         $response = $this
             ->actingAs($this->user)
-            ->getAdminPanelForServices(search: 'first');
+            ->getAdminPanelForServices(search: 'first-service');
 
         $response->assertOk();
         $response->assertDontSeeText($otherService->name);
@@ -80,12 +83,12 @@ class ServiceIndexTest extends BaseServiceTestCase
     public function test_admin_user_can_see_no_search_results_when_service_cannot_be_found(): void
     {
         Service::factory()->create([
-            'name' => 'first',
+            'name' => 'first-service',
         ]);
 
         $response = $this
             ->actingAs($this->user)
-            ->getAdminPanelForServices(search: 'third');
+            ->getAdminPanelForServices(search: 'third-service');
 
         $response->assertOk();
         $response->assertSeeText(Lang::get('admin.panel.services.no-results'));
