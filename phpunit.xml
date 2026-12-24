@@ -19,13 +19,15 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
-        <env name="APP_TIMEZONE" value="Europe/Warsaw"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_DRIVER" value="null"/>
         <env name="CACHE_DRIVER" value="array"/>
         <env name="DB_DATABASE" value="everestserver_testing"/>
+        <env name="DATABASE_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
     </php>
 </phpunit>
