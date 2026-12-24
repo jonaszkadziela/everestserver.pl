@@ -13,7 +13,7 @@ This is a website I created for my home server. Currently, it serves as a hub, s
 * Laravel
 
 ## Prerequisites:
-* Install and set up [Laravel Homestead](https://laravel.com/php/docs/11.x/homestead)
+* Install and set up [Laravel Homestead](https://laravel.com/php/docs/12.x/homestead)
 
 ## How to set up locally?
 1. Clone the repository
@@ -35,7 +35,7 @@ This is a website I created for my home server. Currently, it serves as a hub, s
 1. Project should be running at [everestserver.test](http://everestserver.test)
 
 ## Development:
-* This project follows directory structure and standards defined in [Laravel documentation](https://laravel.com/php/docs/11.x/structure)
+* This project follows directory structure and standards defined in [Laravel documentation](https://laravel.com/php/docs/12.x/structure)
 * The following custom `npm` commands are available in this project:
     * `build`: Builds production project using Vite. Makes optimizations for production
     * `dev`: Starts a development server that serves the project at [everestserver.test](http://everestserver.test)
